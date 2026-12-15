@@ -9,6 +9,8 @@ metadata:
 
 Use this skill when a user wants to design or build a software product. The goal is a decision-ready plan and an implementation sequence that another agent can execute without rediscovering the product intent.
 
+Automatic invocation: apply this skill when the request asks to create, build, develop, implement, prototype, or substantially redesign an app, web app, desktop app, service, or feature. Do not wait for the user to name the skill.
+
 ## Operating contract
 
 - Start with a concise product brief: user, problem, desired outcome, constraints, non-goals, and open questions.
