@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "macOS Today Task Board — MVP Architecture",
+    "quality_profile": "showcase",
+    "viewBox": [1240, 720]
+  },
+  "components": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "today's next action", "pos": [35, 305], "size": [140, 68] },
+    { "id": "surfaces", "type": "frontend", "label": "macOS Surfaces", "sublabel": "floating · sidebar · menu", "pos": [235, 305], "size": [170, 68] },
+    { "id": "task_core", "type": "backend", "label": "Task Core", "sublabel": "order · collapse · checklist", "pos": [465, 305], "size": [170, 68] },
+    { "id": "local_store", "type": "database", "label": "Local Store", "sublabel": "tasks · steps · saved links", "pos": [705, 125], "size": [170, 68] },
+    { "id": "browser_adapter", "type": "external", "label": "Browser Adapter", "sublabel": "Safari / Chrome / Arc", "pos": [465, 125], "size": [170, 68] },
+    { "id": "link_opener", "type": "backend", "label": "Link Opener", "sublabel": "reopen saved URL", "pos": [945, 305], "size": [170, 68] },
+    { "id": "t3_adapter", "type": "external", "label": "T3 Code Adapter", "sublabel": "later integration boundary", "pos": [705, 535], "size": [170, 68] }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Local-first macOS app", "wraps": ["surfaces", "task_core", "local_store", "link_opener"] },
+    { "kind": "security-group", "label": "Permissioned external integrations", "wraps": ["browser_adapter", "t3_adapter"] }
+  ],
+  "connections": [
+    { "id": "user-surfaces", "from": "user", "to": "surfaces", "label": "add · inspect · reorder", "variant": "emphasis", "labelDy": -28 },
+    { "id": "surfaces-core", "from": "surfaces", "to": "task_core", "label": "task actions", "labelDy": -28 },
+    { "id": "core-store", "from": "task_core", "to": "local_store", "label": "persist local state", "fromSide": "top", "toSide": "bottom", "labelDx": -42, "labelDy": -22 },
+    { "id": "browser-core", "from": "browser_adapter", "to": "task_core", "label": "tab title + URL", "variant": "security", "fromSide": "bottom", "toSide": "top", "labelDx": -62, "labelDy": 24 },
+    { "id": "core-opener", "from": "task_core", "to": "link_opener", "label": "open saved link", "labelDy": -28 },
+    { "id": "core-t3", "from": "task_core", "to": "t3_adapter", "label": "future agent context", "variant": "dashed", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "MVP boundary", "items": ["Local-first storage", "Manual priority order", "Saved URLs instead of full window restoration"] },
+    { "dot": "rose", "title": "Permission boundary", "items": ["Browser access is explicit", "No page body, cookie, or password collection", "T3 Code stays behind an adapter"] }
+  ]
+}

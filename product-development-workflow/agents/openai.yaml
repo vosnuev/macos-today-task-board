@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Development Workflow"
+  short_description: "Plan and build products across nine engineering lenses"
+  default_prompt: "Use $product-development-workflow to plan this product, create an Archify architecture diagram, and define an implementation-ready MVP."
